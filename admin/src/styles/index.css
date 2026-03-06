@@ -1,0 +1,268 @@
+/* Blog Admin - Beautiful Serif Typography */
+
+:root {
+  /* Colors */
+  --color-primary: #4a9eff;
+  --color-primary-hover: #6ab2ff;
+  --color-bg: #1a1a2e;
+  --color-surface: #2a2a4a;
+  --color-surface-hover: #3a3a5a;
+  --color-border: #4a4a6a;
+  --color-text: #c6c6dc;
+  --color-text-muted: #8a8aac;
+  --color-text-heading: #e6e6fc;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-error: #f87171;
+  
+  /* Typography */
+  --font-serif: 'Source Serif 4', 'Noto Serif Thai', Georgia, 'Times New Roman', serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-serif);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: var(--color-text-heading);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: var(--space-md);
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.125rem; }
+
+p {
+  margin-bottom: var(--space-md);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* UI Elements */
+button, input, textarea, select {
+  font-family: var(--font-ui);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Markdown Editor Overrides */
+.w-md-editor {
+  background-color: var(--color-surface) !important;
+  border: 2px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--color-text) !important;
+}
+
+.w-md-editor-text {
+  color: var(--color-text) !important;
+}
+
+.w-md-editor-text-pre > code,
+.w-md-editor-text-input {
+  font-family: 'Fira Code', 'JetBrains Mono', monospace !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+
+.w-md-editor-toolbar {
+  background-color: var(--color-surface-hover) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+.w-md-editor-toolbar-btn {
+  color: var(--color-text) !important;
+}
+
+.w-md-editor-toolbar-btn:hover {
+  background-color: var(--color-primary) !important;
+  color: white !important;
+}
+
+.w-md-editor-preview {
+  background-color: var(--color-surface) !important;
+  border-left: 1px solid var(--color-border) !important;
+}
+
+/* Markdown Preview */
+.markdown-preview {
+  font-family: var(--font-serif);
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3,
+.markdown-preview h4,
+.markdown-preview h5,
+.markdown-preview h6 {
+  color: var(--color-text-heading);
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-md);
+  font-weight: 600;
+}
+
+.markdown-preview h1 { font-size: 2rem; border-bottom: 2px solid var(--color-border); padding-bottom: var(--space-sm); }
+.markdown-preview h2 { font-size: 1.5rem; border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-xs); }
+.markdown-preview h3 { font-size: 1.25rem; }
+
+.markdown-preview p {
+  margin-bottom: var(--space-md);
+}
+
+.markdown-preview a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary-hover);
+  text-underline-offset: 2px;
+}
+
+.markdown-preview a:hover {
+  color: var(--color-primary-hover);
+}
+
+.markdown-preview code {
+  font-family: 'Fira Code', 'JetBrains Mono', monospace;
+  background-color: var(--color-bg);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9em;
+  color: var(--color-primary);
+}
+
+.markdown-preview pre {
+  background-color: var(--color-bg);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  margin-bottom: var(--space-md);
+}
+
+.markdown-preview pre code {
+  background: none;
+  padding: 0;
+  color: var(--color-text);
+}
+
+.markdown-preview blockquote {
+  border-left: 4px solid var(--color-primary);
+  padding-left: var(--space-md);
+  margin-left: 0;
+  margin-bottom: var(--space-md);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.markdown-preview ul,
+.markdown-preview ol {
+  margin-bottom: var(--space-md);
+  padding-left: var(--space-lg);
+}
+
+.markdown-preview li {
+  margin-bottom: var(--space-xs);
+}
+
+.markdown-preview img {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  margin: var(--space-md) 0;
+}
+
+.markdown-preview hr {
+  border: none;
+  border-top: 2px solid var(--color-border);
+  margin: var(--space-xl) 0;
+}
+
+.markdown-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--space-md);
+}
+
+.markdown-preview th,
+.markdown-preview td {
+  border: 1px solid var(--color-border);
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+}
+
+.markdown-preview th {
+  background-color: var(--color-surface-hover);
+  font-weight: 600;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
