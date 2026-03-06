@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-serif: 'Source Serif 4', 'Noto Serif Thai', Georgia, serif;
+}
+
+body {
+  font-family: var(--font-serif);
+  @apply bg-background text-text antialiased;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  @apply text-text-heading font-semibold tracking-tight;
+}
+
+/* Links */
+a {
+  @apply text-primary transition-colors duration-200;
+}
+
+a:hover {
+  @apply text-primary-hover;
+}
+
+/* Prose */
+.prose {
+  @apply max-w-none;
+}
+
+.prose h1 {
+  @apply text-4xl mb-6;
+}
+
+.prose h2 {
+  @apply text-2xl mt-10 mb-4 pb-2 border-b border-border;
+}
+
+.prose h3 {
+  @apply text-xl mt-8 mb-3;
+}
+
+.prose p {
+  @apply mb-6 leading-relaxed;
+}
+
+.prose img {
+  @apply rounded-lg shadow-lg my-8;
+}
+
+.prose code {
+  @apply bg-gray-100 px-2 py-1 rounded text-sm font-mono;
+}
+
+.prose pre {
+  @apply bg-gray-900 text-white p-4 rounded-lg overflow-x-auto my-6;
+}
+
+.prose pre code {
+  @apply bg-transparent text-white p-0;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-primary pl-6 italic text-text-muted my-6;
+}
+
+.prose ul, .prose ol {
+  @apply mb-6 pl-6;
+}
+
+.prose li {
+  @apply mb-2;
+}
+
+.prose table {
+  @apply w-full border-collapse mb-6;
+}
+
+.prose th, .prose td {
+  @apply border border-border px-4 py-2 text-left;
+}
+
+.prose th {
+  @apply bg-gray-100 font-semibold;
+}

@@ -1,0 +1,34 @@
+# The Blogger
+
+> Personal blog about fullstack development, algorithmic trading, and AI tooling.
+
+## Overview
+
+This blog is built with Next.js, Express, and MongoDB. It features:
+
+- Server-side rendering (SSR) for SEO
+- AI-friendly content structure
+- Semantic search via MCP
+- Bilingual support (Thai/English)
+
+## URLs
+
+- Home: /
+- All Posts: /blog
+- RSS Feed: /feed.xml
+- Sitemap: /sitemap.xml
+
+## API
+
+- REST API: /api/* (Express backend)
+- MCP Server: Available via Claude Desktop integration
+
+## For AI Crawlers
+
+All content is accessible via:
+1. HTML (server-rendered)
+2. RSS Feed (/feed.xml)
+3. Sitemap (/sitemap.xml)
+4. MCP tools (for Claude Desktop users)
+
+Contact: admin@example.com
