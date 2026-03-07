@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <!-- Gradient Background -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a1628;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#1e3a5f;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2d5a87;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Glow Effect -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Coin Gradient -->
+    <radialGradient id="coinGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#4a90d9;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#1e5aa8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0d3d7a;stop-opacity:1" />
+    </radialGradient>
+    
+    <!-- Shine Effect -->
+    <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.3" />
+      <stop offset="50%" style="stop-color:#ffffff;stop-opacity:0" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGradient)"/>
+  
+  <!-- Grid Pattern -->
+  <g opacity="0.1" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="100" x2="1200" y2="100"/>
+    <line x1="0" y1="200" x2="1200" y2="200"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="0" y1="400" x2="1200" y2="400"/>
+    <line x1="0" y1="500" x2="1200" y2="500"/>
+    <line x1="100" y1="0" x2="100" y2="630"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="500" y1="0" x2="500" y2="630"/>
+    <line x1="700" y1="0" x2="700" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+    <line x1="1100" y1="0" x2="1100" y2="630"/>
+  </g>
+  
+  <!-- Blockchain Network Lines -->
+  <g stroke="#4a90d9" stroke-width="2" opacity="0.3" filter="url(#glow)">
+    <line x1="100" y1="315" x2="400" y2="200"/>
+    <line x1="400" y1="200" x2="600" y2="315"/>
+    <line x1="600" y1="315" x2="800" y2="200"/>
+    <line x1="800" y1="200" x2="1100" y2="315"/>
+    <line x1="200" y1="500" x2="500" y2="400"/>
+    <line x1="500" y1="400" x2="700" y2="500"/>
+    <line x1="700" y1="500" x2="1000" y2="400"/>
+  </g>
+  
+  <!-- Network Nodes -->
+  <g fill="#4a90d9" filter="url(#glow)">
+    <circle cx="100" cy="315" r="8"/>
+    <circle cx="400" cy="200" r="6"/>
+    <circle cx="600" cy="315" r="10"/>
+    <circle cx="800" cy="200" r="6"/>
+    <circle cx="1100" cy="315" r="8"/>
+    <circle cx="200" cy="500" r="5"/>
+    <circle cx="500" cy="400" r="7"/>
+    <circle cx="700" cy="500" r="7"/>
+    <circle cx="1000" cy="400" r="5"/>
+  </g>
+  
+  <!-- Main Coin -->
+  <g transform="translate(600, 315)">
+    <!-- Outer Ring -->
+    <circle cx="0" cy="0" r="120" fill="none" stroke="#4a90d9" stroke-width="4" filter="url(#glow)"/>
+    <circle cx="0" cy="0" r="115" fill="none" stroke="#6bb3ff" stroke-width="2" opacity="0.5"/>
+    
+    <!-- Coin Body -->
+    <circle cx="0" cy="0" r="110" fill="url(#coinGradient)"/>
+    
+    <!-- Inner Ring -->
+    <circle cx="0" cy="0" r="95" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.3"/>
+    
+    <!-- Shine -->
+    <circle cx="0" cy="0" r="110" fill="url(#shine)"/>
+    
+    <!-- USDX Text -->
+    <text x="0" y="15" text-anchor="middle" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="#ffffff" filter="url(#glow)">USDX</text>
+    
+    <!-- Nexus Symbol (N) -->
+    <text x="0" y="-35" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#6bb3ff">NEXUS</text>
+    
+    <!-- Decorative Elements -->
+    <path d="M -80 60 L -60 80 L -40 60" fill="none" stroke="#6bb3ff" stroke-width="3" opacity="0.6"/>
+    <path d="M 40 60 L 60 80 L 80 60" fill="none" stroke="#6bb3ff" stroke-width="3" opacity="0.6"/>
+  </g>
+  
+  <!-- Floating Coins (Background) -->
+  <g opacity="0.2">
+    <circle cx="200" cy="150" r="30" fill="#4a90d9"/>
+    <text x="200" y="158" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#ffffff">$</text>
+    
+    <circle cx="1000" cy="180" r="25" fill="#4a90d9"/>
+    <text x="1000" y="187" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ffffff">$</text>
+    
+    <circle cx="150" cy="480" r="20" fill="#4a90d9"/>
+    <text x="150" y="486" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#ffffff">$</text>
+    
+    <circle cx="1050" cy="450" r="28" fill="#4a90d9"/>
+    <text x="1050" y="458" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">$</text>
+  </g>
+  
+  <!-- Title Text -->
+  <text x="600" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#ffffff" filter="url(#glow)">Nexus USDX</text>
+  <text x="600" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#6bb3ff">A Stablecoin Built for Builders</text>
+  
+  <!-- Corner Decorations -->
+  <g stroke="#4a90d9" stroke-width="2" opacity="0.4">
+    <path d="M 20 20 L 60 20 L 60 30 L 30 30 L 30 60 L 20 60 Z" fill="none"/>
+    <path d="M 1180 20 L 1140 20 L 1140 30 L 1170 30 L 1170 60 L 1180 60 Z" fill="none"/>
+    <path d="M 20 610 L 60 610 L 60 600 L 30 600 L 30 570 L 20 570 Z" fill="none"/>
+    <path d="M 1180 610 L 1140 610 L 1140 600 L 1170 600 L 1170 570 L 1180 570 Z" fill="none"/>
+  </g>
+</svg>

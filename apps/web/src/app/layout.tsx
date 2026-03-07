@@ -14,15 +14,26 @@ const notoSerifThai = Noto_Serif_Thai({
   display: 'swap',
 });
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const defaultOgImage = `${baseUrl}/api/og?title=The+Blogger&excerpt=Personal+blog+with+Next.js`;
+
 export const metadata: Metadata = {
   title: 'The Blogger',
   description: 'Personal blog with Next.js',
   keywords: ['blog', 'nextjs', 'react'],
-  authors: [{ name: 'Admin' }],
+  authors: [{ name: 'P\' Jane' }],
+  metadataBase: new URL(baseUrl),
   openGraph: {
     title: 'The Blogger',
     description: 'Personal blog with Next.js',
     type: 'website',
+    images: [defaultOgImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'The Blogger',
+    description: 'Personal blog with Next.js',
+    images: [defaultOgImage],
   },
 };
 

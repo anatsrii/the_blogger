@@ -109,6 +109,61 @@ router.get('/tags', async (req, res) => {
   }
 });
 
+// @route   GET /api/blogs/categories
+// @desc    Get all unique categories with counts
+// @access  Public
+router.get('/categories', async (req, res) => {
+  try {
+    const categories = await Post.aggregate([
+      { $match: { published: true } },
+      { $group: { _id: '$category', count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+      { $project: { name: '$_id', count: 1, _id: 0 } }
+    ]);
+    
+    res.json(categories);
+  } catch (error) {
+    console.error('Get categories error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// @route   GET /api/blogs/tag/:tag
+// @desc    Get posts by tag
+// @access  Public
+router.get('/tag/:tag', async (req, res) => {
+  try {
+    const { page = 1, limit = 10 } = req.query;
+    const tag = req.params.tag.toLowerCase();
+    
+    const query = { published: true, tags: tag };
+    const skip = (parseInt(page) - 1) * parseInt(limit);
+    
+    const [posts, total] = await Promise.all([
+      Post.find(query)
+        .select('-embedding -contentEn')
+        .sort({ publishedAt: -1 })
+        .skip(skip)
+        .limit(parseInt(limit))
+        .lean(),
+      Post.countDocuments(query)
+    ]);
+    
+    res.json({
+      posts,
+      pagination: {
+        page: parseInt(page),
+        limit: parseInt(limit),
+        total,
+        pages: Math.ceil(total / parseInt(limit))
+      }
+    });
+  } catch (error) {
+    console.error('Get posts by tag error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 // @route   GET /api/blogs/:slug
 // @desc    Get single post by slug (public)
 // @access  Public
@@ -168,6 +223,71 @@ router.get('/:slug/related', async (req, res) => {
 });
 
 // ==================== ADMIN ROUTES ====================
+
+// @route   GET /api/blogs/admin/drafts
+// @desc    Get draft posts only
+// @access  Private
+router.get('/admin/drafts', authMiddleware, async (req, res) => {
+  try {
+    const { page = 1, limit = 20 } = req.query;
+    const skip = (parseInt(page) - 1) * parseInt(limit);
+    
+    const [posts, total] = await Promise.all([
+      Post.find({ published: false })
+        .select('-embedding')
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(parseInt(limit))
+        .lean(),
+      Post.countDocuments({ published: false })
+    ]);
+    
+    res.json({ posts, pagination: { page: parseInt(page), limit: parseInt(limit), total, pages: Math.ceil(total / parseInt(limit)) } });
+  } catch (error) {
+    console.error('Get drafts error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// @route   GET /api/blogs/admin/recent/:days
+// @desc    Get posts from last N days
+// @access  Private
+router.get('/admin/recent/:days', authMiddleware, async (req, res) => {
+  try {
+    const days = parseInt(req.params.days) || 7;
+    const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+    
+    const posts = await Post.find({ createdAt: { $gte: since } })
+      .select('-embedding')
+      .sort({ createdAt: -1 })
+      .lean();
+    
+    res.json({ posts, count: posts.length, days });
+  } catch (error) {
+    console.error('Get recent error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// @route   GET /api/blogs/admin/popular
+// @desc    Get most viewed posts
+// @access  Private
+router.get('/admin/popular', authMiddleware, async (req, res) => {
+  try {
+    const { limit = 10 } = req.query;
+    
+    const posts = await Post.find()
+      .select('-embedding')
+      .sort({ views: -1 })
+      .limit(parseInt(limit))
+      .lean();
+    
+    res.json({ posts });
+  } catch (error) {
+    console.error('Get popular error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
 
 // @route   GET /api/blogs/admin/all
 // @desc    Get all posts (admin - includes unpublished)

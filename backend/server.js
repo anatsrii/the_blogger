@@ -11,6 +11,7 @@ const { seoHeaders } = require('./middleware/seo');
 const postsRoutes = require('./routes/posts');
 const authRoutes = require('./routes/auth');
 const uploadRoutes = require('./routes/upload');
+const generateImageRoutes = require('./routes/generateImage');
 
 const app = express();
 
@@ -74,6 +75,7 @@ app.get('/health', (req, res) => {
 app.use('/api/blogs', postsRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/generate-image', generateImageRoutes);
 
 // Sitemap endpoint for SEO
 app.get('/sitemap.xml', async (req, res) => {

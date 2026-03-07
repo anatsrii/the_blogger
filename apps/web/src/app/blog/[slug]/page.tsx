@@ -20,13 +20,28 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const { post } = await getPost(params.slug);
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+    
+    // Generate dynamic OG image
+    const ogImage = `${baseUrl}/api/og?title=${encodeURIComponent(post.title)}&excerpt=${encodeURIComponent(post.excerpt?.slice(0, 100) || '')}`;
+    
     return {
       title: `${post.title} | The Blogger`,
       description: post.excerpt,
       openGraph: {
         title: post.metaTitle || post.title,
         description: post.metaDescription || post.excerpt,
-        images: post.coverImage ? [post.coverImage] : [],
+        images: post.coverImage ? [post.coverImage] : [ogImage],
+        type: 'article',
+        publishedTime: post.publishedAt,
+        authors: ['P\' Jane'],
+        tags: post.tags,
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: post.metaTitle || post.title,
+        description: post.metaDescription || post.excerpt,
+        images: post.coverImage ? [post.coverImage] : [ogImage],
       },
     };
   } catch {

@@ -1,5 +1,6 @@
 'use client';
 
+import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
@@ -34,11 +35,32 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
           },
           img({ src, alt }: any) {
             return (
-              <figure>
-                <img src={src} alt={alt} className="rounded-lg shadow-lg" />
-                {alt && <figcaption className="text-center text-sm text-text-muted mt-2">{alt}</figcaption>}
-              </figure>
+              <span className="block my-8">
+                <img 
+                  src={src} 
+                  alt={alt} 
+                  className="rounded-lg shadow-lg mx-auto" 
+                />
+                {alt && (
+                  <span className="block text-center text-sm text-text-muted mt-2">
+                    {alt}
+                  </span>
+                )}
+              </span>
             );
+          },
+          p({ children }: any) {
+            // Check if children contain img element
+            const hasImage = React.Children.toArray(children).some(
+              (child: any) => child?.type === 'img' || child?.props?.src
+            );
+            
+            if (hasImage) {
+              // Render as div to avoid invalid nesting
+              return <div className="my-4">{children}</div>;
+            }
+            
+            return <p>{children}</p>;
           },
         }}
       >
